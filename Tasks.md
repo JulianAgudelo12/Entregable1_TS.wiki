@@ -12,6 +12,20 @@
   - [ ] Interesting Features
   - [ ] Screenshots
 
+# ✅ Deliverable #1 – Task Checklist
+
+## 📄 Wiki & Documentation
+
+### Main Wiki Page
+- [ ] Write general application description
+- [ ] List all team members with their roles
+- [ ] Link the Deliverable subpage
+- [ ] Link the Coding Style Guide subpage
+- [ ] Link the Programming Rules subpage
+- [ ] Link the Interesting Features subpage
+- [ ] Link the Screenshots subpage
+
+
 ### "Deliverable" Page
 - [ ] Create and insert team logo
 - [ ] Write the final verbal model
