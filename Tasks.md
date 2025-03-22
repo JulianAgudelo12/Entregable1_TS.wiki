@@ -19,7 +19,7 @@
 - [ ] Design and insert the MVC architecture diagram
 
 ### "Coding Style Guide" Page
-- [ ] Define a custom style guide or document how to use Laravel Pint
+- [x] Define a custom style guide or document how to use Laravel Pint
 
 ### "Programming Rules" Page
 - [ ] Define rules for:
