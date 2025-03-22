@@ -3,28 +3,14 @@
 ## 📄 Wiki & Documentation
 
 ### Main Wiki Page
-- [ ] Write general application description
-- [ ] List all team members with their roles
-- [ ] Link the following subpages:
-  - [ ] Deliverable
-  - [ ] Coding Style Guide
-  - [ ] Programming Rules
-  - [ ] Interesting Features
-  - [ ] Screenshots
-
-# ✅ Deliverable #1 – Task Checklist
-
-## 📄 Wiki & Documentation
-
-### Main Wiki Page
-- [ ] Write general application description
-- [ ] List all team members with their roles
-- [ ] Link the Deliverable subpage
-- [ ] Link the Coding Style Guide subpage
-- [ ] Link the Programming Rules subpage
-- [ ] Link the Interesting Features subpage
-- [ ] Link the Screenshots subpage
-
+- [x] Write general application description
+- [x] List all team members with their roles
+- [x] Link the following subpages:
+  - [x] Deliverable
+  - [x] Coding Style Guide
+  - [x] Programming Rules
+  - [x] Interesting Features
+  - [x] Screenshots
 
 ### "Deliverable" Page
 - [ ] Create and insert team logo
