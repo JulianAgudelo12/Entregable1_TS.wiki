@@ -1,4 +1,4 @@
-# Welcome to AssemblAI 
+# 👨‍💻 Welcome to AssemblAI
 
 ## ✨ Application Description
 
@@ -10,15 +10,16 @@ The application is built using **Laravel 11**, follows the **MVC architecture**,
 
 This wiki documents the core components, rules, and structure of the project to ensure code quality and team alignment.
 
+## 👥 Team Members
 
-## 👥 Integrantes del equipo
-- Integrante 1 - Rol (por ejemplo: Arquitecto)
-- Integrante 2
-- Julian Agudelo Cifuentes - Arquitecto/Desarrollador 
+- Valeria Corrales Hoyos – Developer
+- Santiago Rodriguez Mojica – Developer
+- Julian Agudelo Cifuentes – Architect / Developer
 
-## 🔗 Páginas del Wiki
-- [Entregable](./Entregable)
-- [Guía de estilo de programación](./Guia-de-estilo-de-programacion)
-- [Reglas de programación](./Reglas-de-programacion)
-- [Funcionalidades interesantes](./Funcionalidades-interesantes)
-- [Pantallazos](./Pantallazos)
+## 🔗 Wiki Pages
+
+- [Deliverable](./Deliverable)
+- [Coding Style Guide](./Coding-Style-Guide)
+- [Programming Rules](./Programming-Rules)
+- [Interesting Features](./Interesting-Features)
+- [Screenshots](./Screenshots)
