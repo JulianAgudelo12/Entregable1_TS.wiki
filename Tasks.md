@@ -22,11 +22,11 @@
 - [x] Define a custom style guide or document how to use Laravel Pint
 
 ### "Programming Rules" Page
-- [ ] Define rules for:
-  - [ ] Controllers
-  - [ ] Models
-  - [ ] Views
-  - [ ] Routes
+- [X] Define rules for:
+  - [X] Controllers
+  - [X] Models
+  - [X] Views
+  - [X] Routes
 
 ### "Interesting Features" Page
 - [ ] List 4 non-CRUD features
