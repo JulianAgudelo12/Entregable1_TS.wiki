@@ -69,9 +69,8 @@ public function getFullNameAttribute(): string
 }
 
 // Mutator (Setter)
-public function setPriceAttribute(float $value): void
-{
-  $this->attributes['price'] = round($value, 2);
+public function setPriceAttribute(float $price): void {
+  $this->attributes['price'] = round($price, 2);
 }
 ```
 
@@ -165,3 +164,4 @@ Route::middleware('admin')->group(function () {
 ---
 
 > ⚠️ Failure to follow these rules may result in rejected commits or pull requests. Follow these practices at all times during development.
+
