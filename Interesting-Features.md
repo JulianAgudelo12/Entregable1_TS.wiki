@@ -8,7 +8,7 @@ The filtering system allows users to efficiently search for products based on di
 
 This functionality enhances navigation and helps users find products more easily.
 
-***This section is being implemented in Computercontroller.php (line 22) and ComponentController.php (line ) using Utilities/FilterHelper.php. Retrieving the data from the views: 'computer.index.' (line 11-17) and 'component.index' ()***
+***This section is being implemented in Computercontroller.php (line 22) and AdminComputerController.php (line 25) using Utilities/ComputerHelper.php. Retrieving the data from the views: 'computer.index.' (line 11-17) and 'admin.comuter.index' (line 24-42)***
 
 ---
 
@@ -18,7 +18,9 @@ Users can select multiple products of interest and access a comparison interface
 - Analyze differences to make a better purchasing decision.  
 - Compare key features such as brand, type, description, and price.  
 
-This helps customers choose the most suitable product for their needs.  
+This helps customers choose the most suitable product for their needs.
+
+***This section is being implemented in Computercontroller.php (line 38-53). Retrieving the data from the views: 'computer.index.' (line 30-33) and returning a new view: 'computer.compare'***
 
 ---
 
@@ -29,5 +31,7 @@ An **AI-powered assistant** is being developed to evaluate whether a computer is
 - Provide recommendations based on expected performance.  
 
 Although this functionality is not fully implemented yet, users can preview how it will work in future versions.  
+
+***This section is retrieving data from 'computer.show' (line 59-61)***
 
   
