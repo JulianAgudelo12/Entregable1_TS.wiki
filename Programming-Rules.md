@@ -13,9 +13,16 @@ To maintain a clean, efficient, and scalable codebase, the following programming
 - Controllers must be stored in `app/Http/Controllers`.
 - Never use `echo`, `var_dump()` or `dd()` in controllers.
 - Controller methods must follow **RESTful naming conventions** (e.g., `index`, `store`, `update`, `destroy`).
-- Controllers should **only coordinate** logic — never include business logic or direct model manipulation.
-- Always return views using a single `$viewData` associative array.
-- Controller methods must include **return type declarations**.
+- Controllers must serve as coordinators only:
+  * Do not write business logic directly in controllers.
+  * Use Services or Actions to encapsulate business logic.
+- All public controller methods must include return type declarations, such as `View`, `RedirectResponse`, `JsonResponse`, etc.
+- When returning a view, use a single associative array named `$viewData`.
+- For other types of responses (e.g., redirects, JSON responses), use the appropriate format. The most used would be the `RedirectResponse`, here's an example of the return statement:
+```
+return redirect()->route('product.index')->with('success', ('Product created successfully.'));
+```
+### ✅ Example
 
 ```php
 /* Developed by Julian Agudelo Cifuentes */
@@ -23,6 +30,9 @@ To maintain a clean, efficient, and scalable codebase, the following programming
 namespace App\Http\Controllers;
 
 use App\Models\Product;
+use App\Utilities\ProductValidator;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class ProductController extends Controller
@@ -35,12 +45,23 @@ class ProductController extends Controller
 
     return view("product.index")->with("viewData", $viewData);
   }
+
+  public function store(Request $request): RedirectResponse
+  {
+    // Using validation service to keep logic out of controllers.
+    ProductValidator::validate($request);
+
+    $newProduct = new Product
+    $newProduct->save();
+
+    return redirect()->route('admin.product.index')->with('success', 'Product created successfully!');
+  }
 }
 ```
 
 ### ⚠️ What NOT to do in Controllers
 - ❌ Do not write business logic directly in controllers — delegate it to services or models.
-- ❌ Do not return views with multiple arrays — always use `$viewData`.
+- ❌ Do not return views with multiple arrays. Always consolidate into `$viewData`.
 - ❌ Do not access models directly from views or inside routes.
 
 ---
@@ -48,7 +69,7 @@ class ProductController extends Controller
 ## 📦 Models
 
 - Models must be placed in `app/Models`, use **PascalCase** and be **singular**.
-- Define all Eloquent relationships clearly using Laravel conventions:
+- Define all Eloquent relationships clearly using Laravel conventions like `hasOne`, `hasMany`, `belongsTo`, `belongsToMany`, `morphMany`.
 
 ```php
 public function orders(): HasMany
@@ -83,13 +104,16 @@ public function setPriceAttribute(float $price): void {
 
 ## 🖼️ Views (Blade Templates)
 
-- All views must be `.blade.php` files and located in `resources/views`.
-- All views must extend a main layout like `layouts.app`.
-- Do not use raw PHP (`<?php ?>`) inside views — always use Blade syntax.
-- Avoid logic in views. Keep them strictly for presentation.
-- Use localization with `__()` for all texts.
+- All views must be `.blade.php` files and stored inside the `resources/views` directory.
+- Organize views by feature/domain, e.g., `views/product/index.blade.php` or `views/user/show.blade.php`.
+- All views must extend a base layout, typically `layouts.app`, using Blade's `@extends` directive.
+- Use Blade syntax **only** — never use raw PHP (`<?php ?>`).
+- Avoid any business or control logic in views. Views are **strictly for presentation**.
+- All dynamic data passed to views must be inside a single associative array named `$viewData`.
+- Use the `__()` localization helper for all visible text content to ensure translation support.
 
-```blade
+#### ✅ Example:
+```php
 @extends('layouts.app')
 
 @section('content')
@@ -100,23 +124,25 @@ public function setPriceAttribute(float $price): void {
 @endsection
 ```
 
-- All dynamic content must be passed using the `$viewData` array.
-
 ### ⚠️ What NOT to do in Views
-- ❌ Do not use inline PHP (`<?php ?>`).
-- ❌ Do not access data outside of `$viewData`.
-- ❌ Do not place conditionals, loops, or queries inside views that should exist in controllers.
-- ❌ Do not use hardcoded text — always use the `__()` helper.
+- ❌ Do not use raw PHP blocks (<?php ?>) — always use Blade syntax.
+- ❌ Do not access models or global variables directly — use only `$viewData`.
+- ❌ Do not write loops, conditionals, or logic that should be handled in controllers.
+- ❌ Do not use hardcoded text — always wrap visible strings with `__()` for localization.
 
 ---
 
 ## 🛣️ Routes
 
-- Define routes in `routes/web.php` or `routes/api.php`.
-- Never use closures — always refer to controller methods using a **string path**.
+- All routes must be defined in `routes/web.php` (for web interfaces) or `routes/api.php` (for API endpoints).
+- Do **not** use closures — always reference controller methods using a string path (`'Controller@method'`) to maintain testability and organization.
 - Use route groups and middleware for organization and access control.
-- Route names must be descriptive and consistent.
+- All routes must be named using the `->name()` method and follow a **descriptive dot-notation** pattern, such as:
+  - `admin.users.index`
+  - `products.show`
+  - `auth.login.submit`
 
+#### ✅ Example:
 ```php
 use Illuminate\Support\Facades\Route;
 
@@ -134,10 +160,9 @@ Route::middleware('admin')->group(function () {
 ```
 
 ### ⚠️ What NOT to do in Routes
-- ❌ Do not use anonymous functions (closures) inside route definitions.
+- ❌ Do not define anonymous (closure) functions in route definitions — use controller references instead.
 - ❌ Do not repeat routes — group them logically.
-- ❌ Do not define logic inside the route file.
-
+- ❌ Do not define logic or access models in route files — route files should only define routes, not behavior.
 ---
 
 ## 🧼 General Project Rules
@@ -148,8 +173,8 @@ Route::middleware('admin')->group(function () {
   ```
 
 - Format all code with **Laravel Pint** before pushing to GitHub.
-- Use **Laravel Migrations** for database changes — no raw SQL.
-- Use **Seeders** and **Factories** to populate fake/test data.
+- Use Laravel Migrations for all database changes — never write raw SQL in migration files.
+- Table names must be lowercase plural (e.g., products, users) to align with Eloquent conventions.
 - Follow the **DRY** (Don’t Repeat Yourself) and **ETC** (Easy to Change) principles.
 - Do not hardcode strings — use the `__('text')` helper for localization.
 - Always define return types and parameter types in functions and methods.
